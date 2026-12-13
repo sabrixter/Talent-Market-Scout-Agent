@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const API = "https://talent-market-scout-agent-backend-p9g9dco05.vercel.app";
+const API = "https://talent-market-scout-agent-backend-phi.vercel.app";
 
 async function post(path, body) {
   const res = await fetch(API + path, {
