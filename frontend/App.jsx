@@ -27,11 +27,13 @@ export default function App() {
   function handle(res) {
     setThreadId(res.thread_id);
     if (res.status === "needs_input") {
+      console.log("questions", res.questions);
       setQuestions(res.questions);
       setAnswer("");
       setResult(null);
     } else {
       setQuestions([]);
+      console.log("result", res);
       setResult(res);
     }
   }
