@@ -1,0 +1,55 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; color: #1a1a1a; background: #fafafa; }
+main { max-width: 1120px; margin: 0 auto; padding: 40px 20px; }
+.narrow { max-width: 680px; }
+h1 { font-size: 24px; margin: 0 0 4px; }
+h2 { font-size: 18px; margin: 0; }
+h3 { font-size: 14px; margin: 20px 0 6px; text-transform: uppercase; letter-spacing: .04em; color: #555; }
+h3.first { margin-top: 0; }
+.muted { color: #666; }
+.small { font-size: 12px; }
+form { display: flex; flex-direction: column; gap: 10px; margin: 20px 0; }
+input { padding: 10px 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 15px; background: #fff; }
+input:focus { outline: 2px solid #1a1a1a; border-color: transparent; }
+button { padding: 10px 14px; border: 0; border-radius: 6px; background: #1a1a1a; color: #fff; font-size: 15px; cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+.card { background: #fff; border: 1px solid #e3e3e3; border-radius: 8px; padding: 20px; margin-top: 20px; }
+.card form { margin: 12px 0 0; }
+.row { display: flex; justify-content: space-between; align-items: center; }
+.error { color: #b00020; }
+
+/* two columns: brief on the left, job list on the right */
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 20px; align-items: start; }
+.panel { position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow-y: auto; }
+.panel-label { margin: 0 0 12px; font-weight: 600; }
+.jobs { list-style: none; padding: 0; margin: 0; }
+.jobs li { padding: 10px 0; border-top: 1px solid #eee; }
+.jobs a, .jobs .title { font-weight: 600; color: #0b57d0; text-decoration: none; }
+.jobs a:hover { text-decoration: underline; }
+.jobs .title { color: #1a1a1a; }
+
+/* clickable items (look like links, not buttons) */
+.pick { background: none; color: inherit; padding: 0; font: inherit; text-align: left; border-radius: 4px; }
+.pick:not(:disabled) { cursor: pointer; }
+.pick:disabled { opacity: 1; cursor: default; }
+.pick.inline { color: #0b57d0; text-decoration: underline; }
+.pick.inline.comma:not(:last-child)::after { content: ","; color: #1a1a1a; display: inline-block; margin-right: 4px; }
+.pick.block { display: block; width: 100%; padding: 6px 8px; margin: 0 -8px; }
+.pick.block:hover, .pick.inline:hover { background: #f1f5fd; }
+.pick.tag { background: #f0f0f0; padding: 3px 10px; border-radius: 999px; font-size: 13px; }
+.pick.tag:hover { background: #e2e8f5; }
+.pick.active { outline: 2px solid #0b57d0; background: #e8f0fe; }
+
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 16px 0 8px; }
+.stats div { border: 1px solid #eee; border-radius: 6px; padding: 10px; text-align: center; }
+.stats b { display: block; font-size: 18px; }
+.stats span { font-size: 12px; color: #666; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.badge { padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+.badge.favourable { background: #e3f5e8; color: #1b6e36; }
+.badge.competitive { background: #fff3d6; color: #8a5a00; }
+.badge.hardtofill { background: #fde4e4; color: #a12020; }
+ul.plain { list-style: none; padding: 0; }
+li { margin: 4px 0; }
+@media (max-width: 900px) { .layout { grid-template-columns: 1fr; } .panel { position: static; max-height: none; } }
+@media (max-width: 520px) { .stats { grid-template-columns: repeat(2, 1fr); } }
