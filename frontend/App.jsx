@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Analytics } from "@vercel/analytics/react";
 
 const API = "https://talent-market-scout-agent-backend-phi.vercel.app";
 
@@ -65,34 +66,37 @@ export default function App() {
   const paused = questions.length > 0;
 
   return (
-    <main>
-      <div className="narrow">
-        <h1>Talent Market Scout</h1>
-        <p className="muted">Enter a role and location to get a market brief.</p>
+    <>
+      <main>
+        <div className="narrow">
+          <h1>Talent Market Scout</h1>
+          <p className="muted">Enter a role and location to get a market brief.</p>
 
-        <form onSubmit={run}>
-          <input placeholder="Role (e.g. Data Analyst)" value={form.role} onChange={set("role")} required disabled={loading || paused} />
-          <input placeholder="Location (e.g. Bangalore)" value={form.location} onChange={set("location")} required disabled={loading || paused} />
-          <input placeholder="Details (optional)" value={form.details} onChange={set("details")} disabled={loading || paused} />
-          <button disabled={loading || paused}>{loading && !paused ? "Working…" : "Analyse"}</button>
-        </form>
-
-        {error && <p className="error">{error}</p>}
-
-        {paused && (
-          <form onSubmit={resume} className="card">
-            <h2>A few quick questions</h2>
-            <ul>{questions.map((q, i) => <li key={i}>{q}</li>)}</ul>
-            <input placeholder="Your answer" value={answer} onChange={(e) => setAnswer(e.target.value)} required autoFocus disabled={loading} />
-            <button disabled={loading}>{loading ? "Working…" : "Continue"}</button>
+          <form onSubmit={run}>
+            <input placeholder="Role (e.g. Data Analyst)" value={form.role} onChange={set("role")} required disabled={loading || paused} />
+            <input placeholder="Location (e.g. Bangalore)" value={form.location} onChange={set("location")} required disabled={loading || paused} />
+            <input placeholder="Details (optional)" value={form.details} onChange={set("details")} disabled={loading || paused} />
+            <button disabled={loading || paused}>{loading && !paused ? "Working…" : "Analyse"}</button>
           </form>
-        )}
 
-        {loading && !paused && <p className="muted">Searching jobs and analysing… this can take a minute.</p>}
-      </div>
+          {error && <p className="error">{error}</p>}
 
-      {result && <Result data={result} />}
-    </main>
+          {paused && (
+            <form onSubmit={resume} className="card">
+              <h2>A few quick questions</h2>
+              <ul>{questions.map((q, i) => <li key={i}>{q}</li>)}</ul>
+              <input placeholder="Your answer" value={answer} onChange={(e) => setAnswer(e.target.value)} required autoFocus disabled={loading} />
+              <button disabled={loading}>{loading ? "Working…" : "Continue"}</button>
+            </form>
+          )}
+
+          {loading && !paused && <p className="muted">Searching jobs and analysing… this can take a minute.</p>}
+        </div>
+
+        {result && <Result data={result} />}
+      </main>
+      <Analytics />
+    </>
   );
 }
 
